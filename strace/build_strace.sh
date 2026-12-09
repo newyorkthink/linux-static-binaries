@@ -14,9 +14,9 @@ ARTIFACT_NAME='strace'
 ############# 获取上游版本 #############
 # 读取本次构建使用的上游版本。
 
-STRACE_TAG="$(bash "$SCRIPT_DIR/../common/git/latest_stable_tag.sh" "$STRACE_URL" 'v')"
+STRACE_TAG="$(bash "$SCRIPT_DIR/../Common/git/latest_stable_tag.sh" "$STRACE_URL" 'v')"
 STRACE_VERSION="${STRACE_TAG#v}"
-STRACE_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$STRACE_URL" "$STRACE_TAG")"
+STRACE_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$STRACE_URL" "$STRACE_TAG")"
 
 PACKAGE_VERSION="$STRACE_VERSION"
 WORK_DIR="$BUILD_BASE/strace-$PACKAGE_VERSION"
@@ -49,7 +49,7 @@ cp -aL "$LINUX_UAPI_ARCH_DIR" "$LINUX_UAPI_DIR/asm"
 
 ############# 获取官方源码 #############
 # 克隆官方源码并核对实际 Commit。
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$STRACE_URL" "$SOURCE_DIR" "$STRACE_COMMIT" "$STRACE_TAG"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$STRACE_URL" "$SOURCE_DIR" "$STRACE_COMMIT" "$STRACE_TAG"
 
 MUSL_CPPFLAGS="-isystem $LINUX_UAPI_DIR"
 MUSL_CFLAGS="-O2 -static"
@@ -68,7 +68,7 @@ MUSL_CFLAGS="-O2 -static"
 # 将静态主程序复制到 dist 目录。
 install -Dm755 "$SOURCE_DIR/src/strace" "$DIST_DIR/$ARTIFACT_NAME"
 # 统一检查静态 ELF，并生成实际版本与 SHA-256。
-bash "$SCRIPT_DIR/../common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
+bash "$SCRIPT_DIR/../Common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
 
 # 输出本次构建的实际版本和上游 Commit。
 printf 'Built %s (%s, tag %s, commit %s)\n' "$ARTIFACT_NAME" "$PACKAGE_VERSION" "$STRACE_TAG" "$STRACE_COMMIT"

@@ -23,14 +23,14 @@ mkdir -p "$SOURCE_DIR" "$DIST_DIR"
 ############# 获取官方源码 #############
 # 下载官方正式源码包。
 # 本程序专属处理：官网 tarball 为正式发布源码，开发 Git 仓库没有稳定 Tag。
-bash "$SCRIPT_DIR/../common/download/download_file.sh" "$SOURCE_URL" "$WORK_DIR/xclipglue.tar.gz"
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" "$SOURCE_URL" "$WORK_DIR/xclipglue.tar.gz"
 # 解包官方源码包。
 # 本程序专属处理：去除归档外层目录，保留真实源码层级。
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/xclipglue.tar.gz" "$SOURCE_DIR" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/xclipglue.tar.gz" "$SOURCE_DIR" 1
 
 # 本程序专属处理：克隆官方 Git HEAD，并核对实际 Commit。
-UPSTREAM_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$UPSTREAM_URL" HEAD)"
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$GIT_DIR" "$UPSTREAM_COMMIT"
+UPSTREAM_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$UPSTREAM_URL" HEAD)"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$GIT_DIR" "$UPSTREAM_COMMIT"
 
 ############# 获取上游版本 #############
 # 读取本次构建使用的上游版本。
@@ -68,30 +68,30 @@ PACKAGE_VERSION="$UPSTREAM_VERSION"
 ZIG_VERSION='0.15.2'
 ZIG_DIR="$WORK_DIR/zig"
 MUSL_PREFIX="$WORK_DIR/musl-prefix"
-bash "$SCRIPT_DIR/../common/download/download_file.sh" \
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" \
     "https://ziglang.org/download/$ZIG_VERSION/zig-x86_64-linux-$ZIG_VERSION.tar.xz" "$WORK_DIR/zig.tar.xz" \
     '02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239'
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/zig.tar.xz" "$ZIG_DIR" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/zig.tar.xz" "$ZIG_DIR" 1
 
 # 本程序专属处理：下载带有固定校验摘要的 X.Org 静态依赖源码，保持目标软件版本动态解析。
-bash "$SCRIPT_DIR/../common/download/download_file.sh" \
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" \
     'https://www.x.org/releases/individual/lib/libXau-1.0.12.tar.xz' "$WORK_DIR/libXau.tar.xz" \
     '74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb'
-bash "$SCRIPT_DIR/../common/download/download_file.sh" \
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" \
     'https://www.x.org/releases/individual/lib/libXdmcp-1.1.5.tar.xz' "$WORK_DIR/libXdmcp.tar.xz" \
     'd8a5222828c3adab70adf69a5583f1d32eb5ece04304f7f8392b6a353aa2228c'
-bash "$SCRIPT_DIR/../common/download/download_file.sh" \
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" \
     'https://xorg.freedesktop.org/releases/individual/proto/xcb-proto-1.17.0.tar.xz' "$WORK_DIR/xcb-proto.tar.xz" \
     '2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c'
-bash "$SCRIPT_DIR/../common/download/download_file.sh" \
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" \
     'https://xorg.freedesktop.org/releases/individual/lib/libxcb-1.17.0.tar.xz' "$WORK_DIR/libxcb.tar.xz" \
     '599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55'
 
 # 使用仓库公共解包入口展开本次构建的依赖源码。
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/libXau.tar.xz" "$WORK_DIR/libXau" 1
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/libXdmcp.tar.xz" "$WORK_DIR/libXdmcp" 1
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/xcb-proto.tar.xz" "$WORK_DIR/xcb-proto" 1
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$WORK_DIR/libxcb.tar.xz" "$WORK_DIR/libxcb" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/libXau.tar.xz" "$WORK_DIR/libXau" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/libXdmcp.tar.xz" "$WORK_DIR/libXdmcp" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/xcb-proto.tar.xz" "$WORK_DIR/xcb-proto" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$WORK_DIR/libxcb.tar.xz" "$WORK_DIR/libxcb" 1
 
 # 本程序专属处理：全部依赖使用同一 musl ABI，优先链接独立前缀中的静态库。
 ZIG="$ZIG_DIR/zig"
@@ -136,7 +136,7 @@ make -C "$SOURCE_DIR" progs CXX="$CXX" CXXFLAGS="-O2 -static -s -I$MUSL_PREFIX/i
 # 将静态主程序复制到 dist 目录。
 install -Dm755 "$SOURCE_DIR/xclipglue" "$DIST_DIR/$ARTIFACT_NAME"
 # 统一检查静态 ELF，并生成实际版本与 SHA-256。
-bash "$SCRIPT_DIR/../common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
+bash "$SCRIPT_DIR/../Common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
 
 # 输出本次构建的实际版本和上游 Commit。
 printf 'Built %s (%s, upstream commit %s)\n' "$ARTIFACT_NAME" "$UPSTREAM_VERSION" "$UPSTREAM_COMMIT"

@@ -14,9 +14,9 @@ ARTIFACT_NAME='sshpass'
 ############# 获取上游版本 #############
 # 读取本次构建使用的上游版本。
 # 本程序专属处理：从官方 Git 仓库动态选择最新的稳定 v 数字 Tag。
-SSHPASS_TAG="$(bash "$SCRIPT_DIR/../common/git/latest_stable_tag.sh" "$UPSTREAM_URL" 'v')"
+SSHPASS_TAG="$(bash "$SCRIPT_DIR/../Common/git/latest_stable_tag.sh" "$UPSTREAM_URL" 'v')"
 SSHPASS_VERSION="${SSHPASS_TAG#v}"
-SSHPASS_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$UPSTREAM_URL" "$SSHPASS_TAG")"
+SSHPASS_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$UPSTREAM_URL" "$SSHPASS_TAG")"
 
 PACKAGE_VERSION="$SSHPASS_VERSION"
 WORK_DIR="$BUILD_BASE/sshpass-$PACKAGE_VERSION"
@@ -29,7 +29,7 @@ mkdir -p "$WORK_DIR" "$DIST_DIR"
 
 ############# 获取官方源码 #############
 # 克隆官方源码并核对实际 Commit。
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$SOURCE_DIR" "$SSHPASS_COMMIT" "$SSHPASS_TAG"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$SOURCE_DIR" "$SSHPASS_COMMIT" "$SSHPASS_TAG"
 
 ############### 静态编译 ###############
 # 按已确认的编译参数构建静态二进制。
@@ -45,7 +45,7 @@ bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$SOUR
 # 将静态主程序复制到 dist 目录。
 install -Dm755 "$SOURCE_DIR/sshpass" "$DIST_DIR/$ARTIFACT_NAME"
 # 统一检查静态 ELF，并生成实际版本与 SHA-256。
-bash "$SCRIPT_DIR/../common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
+bash "$SCRIPT_DIR/../Common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
 
 # 输出本次构建的实际版本和上游 Commit。
 printf 'Built %s (%s, tag %s, commit %s)\n' "$ARTIFACT_NAME" "$PACKAGE_VERSION" "$SSHPASS_TAG" "$SSHPASS_COMMIT"

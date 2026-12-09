@@ -12,8 +12,7 @@
       "license_file": "deborphan/COPYING",
       "asset_name": "deborphan",
       "legacy_asset_names": "",
-      "apt_packages": "autoconf automake autopoint gettext",
-      "timeout_minutes": 15
+      "apt_packages": "autoconf automake autopoint gettext"
     },
     {
       "key": "lshw",
@@ -26,8 +25,7 @@
       "license_file": "lshw/COPYING",
       "asset_name": "lshw",
       "legacy_asset_names": "lshw.tar.xz",
-      "apt_packages": "",
-      "timeout_minutes": 20
+      "apt_packages": ""
     },
     {
       "key": "microsocks",
@@ -40,8 +38,7 @@
       "license_file": "microsocks/COPYING",
       "asset_name": "microsocks",
       "legacy_asset_names": "microsocks-x86_64-linux",
-      "apt_packages": "",
-      "timeout_minutes": 15
+      "apt_packages": ""
     },
     {
       "key": "sshpass",
@@ -54,8 +51,7 @@
       "license_file": "sshpass/COPYING",
       "asset_name": "sshpass",
       "legacy_asset_names": "",
-      "apt_packages": "autoconf automake",
-      "timeout_minutes": 15
+      "apt_packages": "autoconf automake"
     },
     {
       "key": "strace",
@@ -68,8 +64,7 @@
       "license_file": "strace/COPYING",
       "asset_name": "strace",
       "legacy_asset_names": "",
-      "apt_packages": "autoconf automake gawk linux-libc-dev m4",
-      "timeout_minutes": 25
+      "apt_packages": "autoconf automake gawk linux-libc-dev m4"
     },
     {
       "key": "tcpdump",
@@ -82,8 +77,7 @@
       "license_file": "tcpdump/LICENSE",
       "asset_name": "tcpdump",
       "legacy_asset_names": "",
-      "apt_packages": "autoconf automake bison flex linux-libc-dev pkg-config",
-      "timeout_minutes": 25
+      "apt_packages": "autoconf automake bison flex linux-libc-dev pkg-config"
     },
     {
       "key": "tree",
@@ -96,8 +90,7 @@
       "license_file": "tree/LICENSE",
       "asset_name": "tree",
       "legacy_asset_names": "",
-      "apt_packages": "",
-      "timeout_minutes": 15
+      "apt_packages": ""
     },
     {
       "key": "xclipglue",
@@ -110,8 +103,7 @@
       "license_file": "xclipglue/LICENSE",
       "asset_name": "xclipglue",
       "legacy_asset_names": "",
-      "apt_packages": "pkg-config x11proto-dev xutils-dev libpthread-stubs0-dev",
-      "timeout_minutes": 15
+      "apt_packages": "pkg-config x11proto-dev xutils-dev libpthread-stubs0-dev"
     }
   ]
 }

@@ -33,7 +33,7 @@ def write_output(name: str, value: str) -> None:
 
 # 核对本仓库的归档登记，只认目录和原始资产标识一致的条目。
 def read_archived_assets(active: dict[str, str]) -> dict[str, str]:
-    archive = Path("archive")
+    archive = Path("Archive")
     catalog = read_json(archive / "static-binaries.json", "静态归档清单")
     packages = catalog.get("packages") if isinstance(catalog, dict) else None
     if not isinstance(packages, list):

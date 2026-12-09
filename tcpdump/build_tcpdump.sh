@@ -15,12 +15,12 @@ ARTIFACT_NAME='tcpdump'
 ############# 获取上游版本 #############
 # 读取本次构建使用的上游版本。
 # 本程序专属处理：分别获取 tcpdump 与 libpcap 的稳定 Tag 和 Commit。
-TCPDUMP_TAG="$(bash "$SCRIPT_DIR/../common/git/latest_stable_tag.sh" "$TCPDUMP_URL" 'tcpdump-')"
-LIBPCAP_TAG="$(bash "$SCRIPT_DIR/../common/git/latest_stable_tag.sh" "$LIBPCAP_URL" 'libpcap-')"
+TCPDUMP_TAG="$(bash "$SCRIPT_DIR/../Common/git/latest_stable_tag.sh" "$TCPDUMP_URL" 'tcpdump-')"
+LIBPCAP_TAG="$(bash "$SCRIPT_DIR/../Common/git/latest_stable_tag.sh" "$LIBPCAP_URL" 'libpcap-')"
 TCPDUMP_VERSION="${TCPDUMP_TAG#tcpdump-}"
 LIBPCAP_VERSION="${LIBPCAP_TAG#libpcap-}"
-TCPDUMP_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$TCPDUMP_URL" "$TCPDUMP_TAG")"
-LIBPCAP_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$LIBPCAP_URL" "$LIBPCAP_TAG")"
+TCPDUMP_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$TCPDUMP_URL" "$TCPDUMP_TAG")"
+LIBPCAP_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$LIBPCAP_URL" "$LIBPCAP_TAG")"
 
 PACKAGE_VERSION="$TCPDUMP_VERSION"
 WORK_DIR="$BUILD_BASE/tcpdump-$PACKAGE_VERSION"
@@ -56,8 +56,8 @@ MUSL_CFLAGS="-O2 -isystem $LINUX_UAPI_DIR"
 
 ############# 获取官方源码 #############
 # 本程序专属处理：分别克隆 tcpdump 与 libpcap，并核对各自的 Commit。
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$LIBPCAP_URL" "$LIBPCAP_DIR" "$LIBPCAP_COMMIT" "$LIBPCAP_TAG"
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$TCPDUMP_URL" "$TCPDUMP_DIR" "$TCPDUMP_COMMIT" "$TCPDUMP_TAG"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$LIBPCAP_URL" "$LIBPCAP_DIR" "$LIBPCAP_COMMIT" "$LIBPCAP_TAG"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$TCPDUMP_URL" "$TCPDUMP_DIR" "$TCPDUMP_COMMIT" "$TCPDUMP_TAG"
 
 ############### 静态编译 ###############
 # 按已确认的编译参数构建静态二进制。
@@ -84,7 +84,7 @@ install -Dm755 "$TCPDUMP_DIR/tcpdump" "$DIST_DIR/$ARTIFACT_NAME"
 strip "$DIST_DIR/$ARTIFACT_NAME"
 
 # 统一检查静态 ELF，并生成实际版本与 SHA-256。
-bash "$SCRIPT_DIR/../common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
+bash "$SCRIPT_DIR/../Common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
 
 # 输出本次构建的实际版本和上游 Commit。
 printf 'Built %s (%s; tcpdump %s @ %s; libpcap %s @ %s)\n' "$ARTIFACT_NAME" "$PACKAGE_VERSION" \

@@ -52,8 +52,8 @@ on:
       - '!tree/**/*.md'
       - 'xclipglue/**'
       - '!xclipglue/**/*.md'
-      - 'common/**'
-      - '!common/**/*.md'
+      - 'Common/**'
+      - '!Common/**/*.md'
       - '.github/actions/build-static/**'
       - '.github/scripts/plan_static_jobs.py'
       - '.github/static-binaries.json'
@@ -70,7 +70,6 @@ jobs:
   plan:
     name: Plan
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     outputs:
       should_build: ${{ steps.plan.outputs.should_build }}
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -103,7 +102,6 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.timeout_minutes }}
 
     steps:
       - uses: actions/checkout@v7

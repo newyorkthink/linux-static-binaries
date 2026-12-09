@@ -15,9 +15,9 @@ ARTIFACT_NAME='tree'
 ############# 获取上游版本 #############
 # 读取本次构建使用的上游版本。
 # 本程序专属处理：根据官方 Git Tag 定位官网正式源码包。
-TREE_TAG="$(bash "$SCRIPT_DIR/../common/git/latest_stable_tag.sh" "$UPSTREAM_URL" '')"
+TREE_TAG="$(bash "$SCRIPT_DIR/../Common/git/latest_stable_tag.sh" "$UPSTREAM_URL" '')"
 TREE_VERSION="$TREE_TAG"
-TREE_COMMIT="$(bash "$SCRIPT_DIR/../common/git/resolve_git_commit.sh" "$UPSTREAM_URL" "$TREE_TAG")"
+TREE_COMMIT="$(bash "$SCRIPT_DIR/../Common/git/resolve_git_commit.sh" "$UPSTREAM_URL" "$TREE_TAG")"
 
 PACKAGE_VERSION="$TREE_VERSION"
 WORK_DIR="$BUILD_BASE/tree-$PACKAGE_VERSION"
@@ -33,10 +33,10 @@ mkdir -p "$SOURCE_DIR" "$DIST_DIR"
 
 ############# 获取官方源码 #############
 # 下载官方正式源码包。
-bash "$SCRIPT_DIR/../common/download/download_file.sh" "$SOURCE_URL" "$SOURCE_ARCHIVE"
+bash "$SCRIPT_DIR/../Common/download/download_file.sh" "$SOURCE_URL" "$SOURCE_ARCHIVE"
 # 解包官方源码包。
 # 本程序专属处理：去除归档外层目录，保留真实源码层级。
-bash "$SCRIPT_DIR/../common/archive/extract_archive.sh" "$SOURCE_ARCHIVE" "$SOURCE_DIR" 1
+bash "$SCRIPT_DIR/../Common/archive/extract_archive.sh" "$SOURCE_ARCHIVE" "$SOURCE_DIR" 1
 
 # 本程序专属处理：确认官网正式源码包具有预期的构建文件。
 for required_file in Makefile LICENSE INSTALL README tree.c tree.h; do
@@ -47,7 +47,7 @@ for required_file in Makefile LICENSE INSTALL README tree.c tree.h; do
 done
 
 # 克隆官方源码并核对实际 Commit。
-bash "$SCRIPT_DIR/../common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$GIT_DIR" "$TREE_COMMIT" "$TREE_TAG"
+bash "$SCRIPT_DIR/../Common/git/clone_verified_source.sh" "$UPSTREAM_URL" "$GIT_DIR" "$TREE_COMMIT" "$TREE_TAG"
 
 # 本程序专属处理：逐文件核对官网源码包与官方 Git Tag 的实际构建输入。
 for source_file in Makefile color.c file.c filter.c hash.c html.c info.c json.c list.c \
@@ -67,7 +67,7 @@ make -C "$SOURCE_DIR" -j"$(nproc)" CC=musl-gcc LDFLAGS='-static -s'
 # 将静态主程序复制到 dist 目录。
 install -Dm755 "$SOURCE_DIR/tree" "$DIST_DIR/$ARTIFACT_NAME"
 # 统一检查静态 ELF，并生成实际版本与 SHA-256。
-bash "$SCRIPT_DIR/../common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
+bash "$SCRIPT_DIR/../Common/build/finalize_static_binary.sh" "$DIST_DIR/$ARTIFACT_NAME" "$PACKAGE_VERSION"
 
 # 输出本次构建的实际版本和上游 Commit。
 printf 'Built %s (%s, tag %s, commit %s)\n' "$ARTIFACT_NAME" "$PACKAGE_VERSION" "$TREE_TAG" "$TREE_COMMIT"

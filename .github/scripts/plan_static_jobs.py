@@ -53,7 +53,6 @@ def load_catalog() -> list[dict]:
         "asset_name",
         "legacy_asset_names",
         "apt_packages",
-        "timeout_minutes",
     }
     seen_keys: set[str] = set()
     seen_dirs: set[str] = set()
@@ -68,8 +67,6 @@ def load_catalog() -> list[dict]:
             raise SystemExit(f"{key} 的 key、software_key 和目录名必须一致。")
         if key in seen_keys or directory in seen_dirs:
             raise SystemExit(f"构建清单存在重复条目：{key}")
-        if not isinstance(package["timeout_minutes"], int) or package["timeout_minutes"] <= 0:
-            raise SystemExit(f"{key} 的 timeout_minutes 无效。")
         seen_keys.add(key)
         seen_dirs.add(directory)
     ordered_keys = [package["key"] for package in packages]
@@ -169,7 +166,7 @@ def main() -> None:
         if any(
             path in SHARED_BUILD_PATHS
             or path.startswith(".github/actions/build-static/")
-            or (path.startswith("common/") and not path.lower().endswith(".md"))
+            or (path.startswith("Common/") and not path.lower().endswith(".md"))
             for path in files
         ):
             selected.update(by_key)
