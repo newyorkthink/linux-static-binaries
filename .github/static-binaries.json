@@ -104,6 +104,19 @@
       "asset_name": "xclipglue",
       "legacy_asset_names": "",
       "apt_packages": "pkg-config x11proto-dev xutils-dev libpthread-stubs0-dev"
+    },
+    {
+      "key": "xmlstarlet",
+      "dir": "xmlstarlet",
+      "software_key": "xmlstarlet",
+      "build_script": "xmlstarlet/build_xmlstarlet.sh",
+      "artifact_path": "xmlstarlet/dist/xmlstarlet",
+      "checksum_path": "xmlstarlet/dist/xmlstarlet.sha256",
+      "version_file": "xmlstarlet/dist/version.txt",
+      "license_file": "xmlstarlet/COPYING",
+      "asset_name": "xmlstarlet",
+      "legacy_asset_names": "",
+      "apt_packages": "autoconf automake pkg-config xz-utils"
     }
   ]
 }

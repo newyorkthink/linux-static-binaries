@@ -23,6 +23,7 @@ on:
           - tcpdump
           - tree
           - xclipglue
+          - xmlstarlet
       target_search:
         description: '模糊输入软件名称（可留空；填写时优先于上方下拉）'
         required: false
@@ -52,6 +53,8 @@ on:
       - '!tree/**/*.md'
       - 'xclipglue/**'
       - '!xclipglue/**/*.md'
+      - 'xmlstarlet/**'
+      - '!xmlstarlet/**/*.md'
       - 'Common/**'
       - '!Common/**/*.md'
       - '.github/actions/build-static/**'

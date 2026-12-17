@@ -51,6 +51,7 @@
 - `tcpdump`：分别核对 tcpdump、libpcap 的版本和 Commit，先构建静态 libpcap 再构建 tcpdump。
 - `tree`：对照官网正式源码包与对应 Git Tag 的实际编译输入。
 - `xclipglue`：核对官网源码、man page 与 Git HEAD，读取官网正式版本。
+- `xmlstarlet`：动态获取官方正式 Release 与 Commit，使用 musl 静态构建 zlib、libxml2、libxslt 并通过 `--enable-static-libs` 链接，产物由 `xml` 重命名为 `xmlstarlet`。
 
 ## 公共入口与维护范围
 
